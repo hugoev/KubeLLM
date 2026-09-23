@@ -1,13 +1,13 @@
 # GPT-6 Luna Debug-Agent Benchmark Summary
 
-Sessions: `2026-09-22T18-27-00` (iters 1–3) + `2026-09-22T23-29-43` (iters 4–5, renamed)  
+Session: `2026-09-22T18-27-00`  
 Cases: 27  
 Iterations: 5  
 Executions: 135  
 Runtime: 6h 45m of runner wall (4h 2m + 2h 43m)  
 Configuration: GPT-5 mini API agent, gpt-6-luna debug agent (OpenAI, `reasoning_effort=none` on Chat Completions), GPT-5 nano verification agent, text-embedding-3-small embeddings, Minikube, RAG at `http://127.0.0.1:18003`
 
-The first queue finished three full iterations, then Minikube preflight failed with `host: InsufficientStorage`. After deleting leftover hugov Docker tarballs in `/tmp`, a second `--repeat 2` completed the remaining loops. Those catch-up dirs are exported here as `iter-004` and `iter-005`. Smoke and the aborted empty iter-004/005 placeholders from the first queue are not included.
+The first queue finished three full iterations, then Minikube preflight failed with `host: InsufficientStorage`. After deleting leftover hugov Docker tarballs in `/tmp`, a second `--repeat 2` completed the remaining loops. Those catch-up dirs are stored here as `iter-004` and `iter-005` in the same folder as the first three. Smoke runs are not included.
 
 ## Executive results
 
@@ -106,7 +106,5 @@ Every execution completed and produced a ground-truth result. No ERROR or TIMEOU
 
 ## Paths
 
-- Combined results: `data/gpt5mini-gpt6luna/2026-09-22-5x27/` (`iter-001` … `iter-005`)
-- Runner log iters 1–3: `data/gpt5mini-gpt6luna/gpt5mini-gpt6luna-iters123.log` (70MB)
-- Runner log iters 4–5: `data/gpt5mini-gpt6luna/gpt5mini-gpt6luna-iters45.log` (42MB)
-- Original queue JSON: `queue_summary.iters123.json`, `queue_summary.iters45.json`
+- Results: `data/gpt5mini-gpt6luna/2026-09-22T18-27-00/` (`iter-001` … `iter-005`)
+- Log: `data/gpt5mini-gpt6luna/gpt5mini-gpt6luna.log.part-00.log` and `gpt5mini-gpt6luna.log.part-01.log` (combined transcript is 111MB, over GitHub's 100MB limit; concatenate the parts to restore it)
